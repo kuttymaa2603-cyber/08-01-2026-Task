@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Animation Tasks 1–5</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+/* ================= 1. MOVE LEFT TO RIGHT ================= */
+@keyframes moveBox {
+  from { left: 0; }
+  to { left: 300px; }
+}
+
+.moving-box {
+  width: 50px;
+  height: 50px;
+  background-color: red;
+  position: relative;
+  animation: moveBox 2s linear infinite;
+}
+
+/* ================= 2. LOADING TEXT ================= */
+@keyframes loadingDots {
+  0% { content: ""; }
+  33% { content: "."; }
+  66% { content: ".."; }
+  100% { content: "..."; }
+}
+
+.loading::after {
+  content: "";
+  animation: loadingDots 1.5s infinite;
+}
+
+/* ================= 3. FADE IN + SLIDE UP ================= */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-slide {
+  animation: fadeSlide 1s ease-out;
+}
+
+/* ================= 4. BUTTON CLICK ANIMATION ================= */
+@keyframes bounce {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+.animate {
+  animation: bounce 0.6s;
+}
+
+/* ================= 5. FLIP CARD ================= */
+.card {
+  width: 150px;
+  height: 100px;
+  background-color: lightblue;
+  text-align: center;
+  line-height: 100px;
+  font-weight: bold;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card:hover {
+  transform: rotateY(180deg);
+}
+
+body{
+    font-family: Arial, sans-serif;
+    padding: 30px;
+}
+
+section{
+    margin-bottom: 50px;
+}
+
+/* ================= 6. PROGRESS BAR ================= */
+.progress-container {
+    width: 300px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 20px;
+    width: 0;
+    background: #4caf50;
+    animation: progress 3s forwards;
+}
+
+@keyframes progress {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* ================= 7. BOUNCING BALL ================= */
+.ball {
+    width: 50px;
+    height: 50px;
+    background: red;
+    border-radius: 50%;
+    position: relative;
+    animation: bounce 1s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { top: 0; }
+    50% { top: 150px; }
+}
+
+/* ================= 8. ROTATING LOADER ================= */
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 6px solid #ddd;
+    border-top: 6px solid blue;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ================= 9. TEXT COLOR ANIMATION ================= */
+.color-text {
+    font-size: 30px;
+    animation: colorChange 3s infinite;
+}
+
+@keyframes colorChange {
+    0% { color: red; }
+    33% { color: blue; }
+    66% { color: green; }
+    100% { color: red; }
+}
+
+/* ================= 10. PULSE BUTTON ================= */
+.pulse-btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    background: #ff5722;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+body{
+    font-family: Arial, sans-serif;
+    padding: 30px;
+}
+section{
+    margin-bottom: 50px;
+}
+
+/* ========== 11. PAUSE ON HOVER ========== */
+.pause-box{
+    width:100px;height:100px;
+    background:blue;
+    animation: move 2s infinite alternate;
+}
+.pause-box:hover{
+    animation-play-state: paused;
+}
+@keyframes move{
+    from{transform: translateX(0);}
+    to{transform: translateX(200px);}
+}
+
+/* ========== 12. CHANGE SPEED BUTTON ========== */
+.speed-box{
+    width:80px;height:80px;
+    background:green;
+    animation: spin 2s linear infinite;
+}
+.fast{ animation-duration: 0.5s; }
+@keyframes spin{
+    to{ transform: rotate(360deg); }
+}
+
+/* ========== 13. RUN ONCE ON LOAD ========== */
+.once-box{
+    width:100px;height:50px;
+    background:orange;
+    animation: slideOnce 2s forwards;
+}
+@keyframes slideOnce{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(200px); }
+}
+
+/* ========== 14. ALTERNATE POSITION ========== */
+.alt-box{
+    width:80px;height:80px;
+    background:purple;
+    animation: alternateMove 1s infinite alternate;
+}
+@keyframes alternateMove{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(150px); }
+}
+
+/* ========== 15. ANIMATION DELAY ========== */
+.delay-box{
+    width:80px;height:80px;
+    background:brown;
+    animation: fade 2s forwards;
+    animation-delay: 2s;
+}
+@keyframes fade{
+    from{ opacity:0; }
+    to{ opacity:1; }
+}
+
+/* ========== 16. CLASS TOGGLE ANIMATION ========== */
+.toggle-box{
+    width:80px;height:80px;
+    background:red;
+}
+.animate{
+    animation: bounce 1s;
+}
+@keyframes bounce{
+    0%{transform: translateY(0);}
+    50%{transform: translateY(-50px);}
+    100%{transform: translateY(0);}
+}
+
+/* ========== 17. SCALE + ROTATE ON HOVER ========== */
+.hover-box{
+    width:100px;height:100px;
+    background:teal;
+    transition: transform 0.5s;
+}
+.hover-box:hover{
+    transform: scale(1.2) rotate(15deg);
+}
+
+/* ========== 18. TYPING TEXT EFFECT ========== */
+.typing{
+    width:22ch;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid;
+    animation: typing 4s steps(22), blink 0.5s step-end infinite;
+}
+@keyframes typing{
+    from{ width:0; }
+    to{ width:22ch; }
+}
+@keyframes blink{
+    50%{ border-color: transparent; }
+}
+
+/* ========== 19. GRADIENT BACKGROUND ========== */
+.gradient-box{
+    width:200px;height:100px;
+    background: linear-gradient(270deg, red, blue);
+    background-size: 400% 400%;
+    animation: gradientMove 3s infinite;
+}
+@keyframes gradientMove{
+    0%{ background-position: 0% 50%; }
+    50%{ background-position: 100% 50%; }
+    100%{ background-position: 0% 50%; }
+}
+
+/* ========== 20. SHAKE ON BUTTON CLICK ========== */
+.shake{
+    animation: shake 0.5s;
+}
+@keyframes shake{
+    0%{transform: translateX(0);}
+    25%{transform: translateX(-5px);}
+    50%{transform: translateX(5px);}
+    75%{transform: translateX(-5px);}
+    100%{transform: translateX(0);}
+}
+
+body{
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+section{
+    margin-bottom: 50px;
+}
+
+/* ========== 21. STOP & RESTART ANIMATION ========== */
+.box21{
+    width:80px;height:80px;
+    background: crimson;
+    animation: move21 2s infinite alternate;
+}
+@keyframes move21{
+    from{transform: translateX(0);}
+    to{transform: translateX(200px);}
+}
+
+/* ========== 22. FILL BAR 0–100% ========== */
+.bar-container{
+    width:300px;
+    background:#ddd;
+}
+.bar{
+    height:20px;
+    width:0;
+    background:green;
+    animation: fill 3s forwards;
+}
+@keyframes fill{
+    to{ width:100%; }
+}
+
+/* ========== 23. MULTIPLE DELAYS ========== */
+.multi span{
+    display:inline-block;
+    width:30px;height:30px;
+    background:blue;
+    margin-right:10px;
+    animation: pop 1s infinite alternate;
+}
+.multi span:nth-child(2){animation-delay:0.3s;}
+.multi span:nth-child(3){animation-delay:0.6s;}
+@keyframes pop{
+    to{ transform: scale(1.5); }
+}
+
+/* ========== 24. ANIMATION FILL MODE ========== */
+.fill-box{
+    width:80px;height:50px;
+    background:orange;
+    animation: slideFill 2s forwards;
+}
+@keyframes slideFill{
+    to{ transform: translateX(200px); }
+}
+
+/* ========== 25. OPACITY + POSITION ========== */
+.fade-move{
+    width:80px;height:80px;
+    background:purple;
+    animation: fadeMove 2s infinite;
+}
+@keyframes fadeMove{
+    from{opacity:0; transform: translateY(0);}
+    to{opacity:1; transform: translateY(100px);}
+}
+
+/* ========== 26. RESPONSIVE LAYOUT ========== */
+.layout{
+    display:flex;
+    gap:10px;
+}
+.box{
+    flex:1;
+    height:80px;
+    background:#999;
+}
+
+/* Mobile */
+@media (max-width:600px){
+    .layout{ flex-direction:column; }
+}
+
+/* Tablet */
+@media (min-width:601px) and (max-width:900px){
+    .layout{ flex-direction:row; }
+}
+
+/* Desktop */
+@media (min-width:901px){
+    .layout{ flex-direction:row; }
+}
+
+/* ========== 27. CHANGE ANIMATION BY SCREEN SIZE ========== */
+.responsive-anim{
+    width:80px;height:80px;
+    background:teal;
+    animation: rotate 2s infinite linear;
+}
+@keyframes rotate{
+    to{ transform: rotate(360deg); }
+}
+@media (max-width:600px){
+    .responsive-anim{
+        animation: move21 2s infinite alternate;
+    }
+}
+
+/* ========== 28. DISABLE ANIMATIONS BELOW 600px ========== */
+@media (max-width:600px){
+    *{
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ========== 29. RESPONSIVE NAVBAR ========== */
+.navbar{
+    background:#333;
+    color:white;
+    padding:10px;
+}
+.menu{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.5s ease;
+}
+.menu a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:8px 0;
+}
+.menu.open{
+    max-height:200px;
+}
+
+/* ========== 30. DURATION CHANGE BY SCREEN SIZE ========== */
+.duration-box{
+    width:80px;height:80px;
+    background:black;
+    animation: bounce 2s infinite alternate;
+}
+@keyframes bounce{
+    to{ transform: translateY(100px); }
+}
+@media (max-width:600px){
+    .duration-box{ animation-duration: 0.5s; }
+}
+
+/* ========== GLOBAL ========== */
+*{box-sizing:border-box;}
+body{font-family:Arial;padding:20px;}
+section{margin-bottom:60px;}
+h2{margin-bottom:10px;}
+
+/* ========== 31. RESPONSIVE CARDS ========== */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.card{
+  padding:20px;
+  background:#eee;
+  transition:transform .4s, box-shadow .4s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+/* ========== 32. GRID → FLEX ========== */
+.switch-layout{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.switch-layout div{background:#ccc;height:60px;}
+@media(max-width:700px){
+  .switch-layout{display:flex;flex-direction:column;}
+}
+
+/* ========== 33. MOBILE SIDEBAR ========== */
+.sidebar{
+  position:fixed;left:-200px;top:0;
+  width:200px;height:100%;
+  background:#333;color:#fff;
+  transition:left .5s;
+}
+.sidebar.open{left:0;}
+@media(min-width:768px){.sidebar{display:none;}}
+
+/* ========== 34. LAYOUT REFLOW ANIMATION ========== */
+.reflow{
+  display:flex;gap:10px;
+  transition:all .5s;
+}
+.reflow div{flex:1;height:60px;background:salmon;}
+@media(max-width:600px){
+  .reflow{flex-direction:column;}
+}
+
+/* ========== 35. IMAGE GALLERY ========== */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;
+}
+.gallery img{
+  width:100%;
+  transition:transform .4s;
+}
+.gallery img:hover{transform:scale(1.1);}
+
+/* ========== 36. KEYFRAME DIRECTION CHANGE ========== */
+.dir-box{
+  width:80px;height:80px;background:teal;
+  animation: moveR 2s infinite alternate;
+}
+@keyframes moveR{to{transform:translateX(150px);}}
+@media(max-width:600px){
+  @keyframes moveR{to{transform:translateY(150px);}}
+}
+
+/* ========== 37. TEXT ANIMATION VARIES ========== */
+.text-anim{
+  font-size:30px;
+  animation:fade 2s infinite;
+}
+@keyframes fade{to{opacity:.3;}}
+@media(max-width:600px){
+  .text-anim{animation:slide 2s infinite;}
+  @keyframes slide{to{transform:translateX(100px);}}
+}
+
+/* ========== 38. RESPONSIVE BANNER ========== */
+.banner{
+  padding:40px;
+  background:#222;color:#fff;
+}
+.banner h1{
+  animation:zoom 2s infinite alternate;
+}
+@keyframes zoom{to{transform:scale(1.1);}}
+
+/* ========== 39. REDUCE MOTION ========== */
+@media(max-width:600px){
+  *{animation-duration:.2s!important;}
+}
+
+/* ========== 40. BUTTON PER DEVICE ========== */
+.btn{
+  padding:15px 30px;border:none;
+  background:#ff5722;color:#fff;
+  transition:transform .3s;
+}
+.btn:hover{transform:scale(1.1);}
+@media(max-width:600px){
+  .btn:hover{transform:rotate(10deg);}
+}
+
+/* ========== 41. HEIGHT CHANGE ANIMATION ========== */
+.height-box{
+  height:50px;background:#999;
+  transition:height .5s;
+}
+@media(min-width:800px){
+  .height-box{height:120px;}
+}
+
+/* ========== 42. RESPONSIVE MODAL ========== */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.5);
+  display:none;
+}
+.modal-content{
+  background:#fff;padding:20px;
+  margin:100px auto;width:300px;
+  animation:pop .4s;
+}
+@keyframes pop{from{transform:scale(.5);}}
+
+/* ========== 43. TIMING FUNCTION CHANGE ========== */
+.timing{
+  width:80px;height:80px;background:blue;
+  animation:timing 2s infinite;
+}
+@keyframes timing{to{transform:translateX(150px);}}
+@media(max-width:600px){
+  .timing{animation-timing-function:linear;}
+}
+
+/* ========== 44. FOOTER LINKS ========== */
+footer a{
+  margin-right:15px;
+  transition:color .3s, transform .3s;
+}
+footer a:hover{
+  color:red;transform:translateY(-5px);
+}
+
+/* ========== 45. MENU ITEMS ========== */
+.menu a{
+  display:inline-block;
+  margin-right:10px;
+  transition:transform .3s;
+}
+.menu a:hover{transform:scale(1.2);}
+@media(max-width:600px){
+  .menu a:hover{transform:translateX(10px);}
+}
+
+/* ========== 46. SCROLL TRIGGER ========== */
+.scroll-box{
+  opacity:0;
+  transform:translateY(50px);
+  transition:.6s;
+}
+.scroll-box.show{
+  opacity:1;transform:none;
+}
+
+/* ========== 47. TRANSITION + KEYFRAMES ========== */
+.combo{
+  width:80px;height:80px;background:green;
+  transition:background .4s;
+  animation:pulse 2s infinite;
+}
+.combo:hover{background:red;}
+@keyframes pulse{50%{transform:scale(1.1);}}
+
+/* ========== 48. DASHBOARD ========== */
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+}
+.dash-card{
+  padding:20px;background:#ddd;
+  animation:fadeIn .8s;
+}
+@keyframes fadeIn{from{opacity:0;}}
+
+/* ========== 49. DESKTOP ONLY ANIMATIONS ========== */
+.desktop-anim{
+  width:80px;height:80px;background:black;
+}
+@media(min-width:768px){
+  .desktop-anim{animation:spin 2s infinite;}
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ========== 50. FULL RESPONSIVE PAGE ========== */
+.page{
+  padding:20px;
+  animation:pageFade 1s;
+}
+@keyframes pageFade{from{opacity:0;}}
+</style>
+</head>
+
+<body>
+
+<h2>1. Moving Box</h2>
+<div class="moving-box"></div>
+
+<hr>
+
+<h2>2. Loading Text</h2>
+<div class="loading">Loading</div>
+
+<hr>
+
+<h2>3. Fade In & Slide Up</h2>
+<div class="fade-slide">This text fades and slides up</div>
+
+<hr>
+
+<h2>4. Button Click Animation</h2>
+<button onclick="animateBox()">Click Me</button>
+<div id="clickBox" style="width:50px;height:50px;background:green;margin-top:10px;"></div>
+
+<hr>
+
+<h2>5. Flip Card on Hover</h2>
+<div class="card">Hover Me</div>
+
+<script>
+/* Button click animation */
+function animateBox() {
+  const box = document.getElementById("clickBox");
+  box.classList.add("animate");
+
+  setTimeout(() => {
+    box.classList.remove("animate");
+  }, 600);
+}
+</script>
+
+<h1>CSS Animation Mini Projects</h1>
+
+<section>
+    <h2>6. Progress Bar Animation</h2>
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+</section>
+
+<section>
+    <h2>7. Bouncing Ball Animation</h2>
+    <div class="ball"></div>
+</section>
+
+<section>
+    <h2>8. Rotating Loader</h2>
+    <div class="loader"></div>
+</section>
+
+<section>
+    <h2>9. Text Color Animation</h2>
+    <p class="color-text">Animated Text Color</p>
+</section>
+
+<section>
+    <h2>10. Pulse Button Animation</h2>
+    <button class="pulse-btn">Click Me</button>
+</section>
+
+<h1>CSS Animation Mini Projects (11–20)</h1>
+
+<section>
+<h3>11. Pause animation on hover</h3>
+<div class="pause-box"></div>
+</section>
+
+<section>
+<h3>12. Change animation speed</h3>
+<div id="speedBox" class="speed-box"></div><br>
+<button onclick="changeSpeed()">Speed Up</button>
+</section>
+
+<section>
+<h3>13. Run animation once on load</h3>
+<div class="once-box"></div>
+</section>
+
+<section>
+<h3>14. Alternate position</h3>
+<div class="alt-box"></div>
+</section>
+
+<section>
+<h3>15. Animation with delay</h3>
+<div class="delay-box"></div>
+</section>
+
+<section>
+<h3>16. Trigger animation using class</h3>
+<div id="toggleBox" class="toggle-box"></div><br>
+<button onclick="trigger()">Animate</button>
+</section>
+
+<section>
+<h3>17. Scale & rotate on hover</h3>
+<div class="hover-box"></div>
+</section>
+
+<section>
+<h3>18. Typing text animation</h3>
+<p class="typing">Welcome to CSS Animations</p>
+</section>
+
+<section>
+<h3>19. Animated gradient background</h3>
+<div class="gradient-box"></div>
+</section>
+
+<section>
+<h3>20. Shake animation on click</h3>
+<div id="shakeBox" style="width:80px;height:80px;background:black;"></div><br>
+<button onclick="shake()">Shake</button>
+</section>
+
+<script>
+function changeSpeed(){
+    document.getElementById("speedBox").classList.toggle("fast");
+}
+
+function trigger(){
+    const box = document.getElementById("toggleBox");
+    box.classList.remove("animate");
+    void box.offsetWidth;
+    box.classList.add("animate");
+}
+
+function shake(){
+    const box = document.getElementById("shakeBox");
+    box.classList.remove("shake");
+    void box.offsetWidth;
+    box.classList.add("shake");
+}
+</script>
+
+<h1>CSS Animations & Responsive Design (21–30)</h1>
+
+<section>
+<h3>21. Stop & Restart Animation</h3>
+<div id="box21" class="box21"></div><br>
+<button onclick="stopAnim()">Stop</button>
+<button onclick="startAnim()">Start</button>
+</section>
+
+<section>
+<h3>22. Fill Bar Animation</h3>
+<div class="bar-container">
+    <div class="bar"></div>
+</div>
+</section>
+
+<section>
+<h3>23. Multiple Elements with Delay</h3>
+<div class="multi">
+    <span></span><span></span><span></span>
+</div>
+</section>
+
+<section>
+<h3>24. Animation Fill Mode</h3>
+<div class="fill-box"></div>
+</section>
+
+<section>
+<h3>25. Opacity + Position</h3>
+<div class="fade-move"></div>
+</section>
+
+<section>
+<h3>26. Responsive Layout</h3>
+<div class="layout">
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+</div>
+</section>
+
+<section>
+<h3>27. Animation Changes by Screen Size</h3>
+<div class="responsive-anim"></div>
+</section>
+
+<section>
+<h3>29. Responsive Navbar</h3>
+<div class="navbar">
+    <button onclick="toggleMenu()">☰ Menu</button>
+    <div id="menu" class="menu">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </div>
+</div>
+</section>
+
+<section>
+<h3>30. Duration Change (Mobile vs Desktop)</h3>
+<div class="duration-box"></div>
+</section>
+
+<script>
+function stopAnim(){
+    document.getElementById("box21").style.animationPlayState = "paused";
+}
+function startAnim(){
+    document.getElementById("box21").style.animationPlayState = "running";
+}
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("open");
+}
+</script>
+
+<div class="page">
+<h1>Responsive Animations 31–50</h1>
+
+<section><h2>31. Cards</h2><div class="cards"><div class="card">Card</div><div class="card">Card</div></div></section>
+
+<section><h2>32. Grid → Flex</h2><div class="switch-layout"><div></div><div></div><div></div></div></section>
+
+<button onclick="document.querySelector('.sidebar').classList.toggle('open')">☰ Sidebar</button>
+<div class="sidebar">Mobile Sidebar</div>
+
+<section><h2>34. Reflow</h2><div class="reflow"><div></div><div></div></div></section>
+
+<section><h2>35. Gallery</h2><div class="gallery"><img src="https://via.placeholder.com/150"><img src="https://via.placeholder.com/150"></div></section>
+
+<section><h2>36. Direction Change</h2><div class="dir-box"></div></section>
+
+<section><h2>37. Text</h2><div class="text-anim">Responsive Text</div></section>
+
+<section><h2>38. Banner</h2><div class="banner"><h1>Animated Banner</h1></div></section>
+
+<section><h2>40. Button</h2><button class="btn">Responsive Button</button></section>
+
+<section><h2>41. Height Change</h2><div class="height-box"></div></section>
+
+<section><h2>42. Modal</h2><button onclick="openModal()">Open</button></section>
+
+<div class="modal" id="modal" onclick="closeModal()">
+  <div class="modal-content">Responsive Modal</div>
+</div>
+
+<section><h2>43. Timing</h2><div class="timing"></div></section>
+
+<footer><h2>44. Footer</h2><a href="#">Link</a><a href="#">Link</a></footer>
+
+<section><h2>45. Menu</h2><div class="menu"><a>Home</a><a>About</a></div></section>
+
+<section><h2>46. Scroll Trigger</h2><div class="scroll-box">Scroll Animated</div></section>
+
+<section><h2>47. Combo</h2><div class="combo"></div></section>
+
+<section><h2>48. Dashboard</h2><div class="dashboard"><div class="dash-card">A</div><div class="dash-card">B</div></div></section>
+
+<section><h2>49. Desktop Only</h2><div class="desktop-anim"></div></section>
+
+<section><h2>50.<header> <div class="nav"> <div class="brand"> <div class="brand-bubble" aria-hidden="true"></div> <span>Adaptive UI</span> </div> <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰ Menu</button> <nav class="links" id="navLinks"> <a href="#features">Features</a> <a href="#showcase">Showcase</a> <a href="#contact">Contact</a> </nav> </div> </header>
+<main> <section class="hero"> <div> <h1>Fully responsive page with adaptive animations</h1> <p> This layout adapts gracefully to any screen size. Animations tune their speed and style for mobile, desktop, and user motion preferences. </p> <button class="cta" id="scrollToFeatures">Explore features ➜</button> </div> <div class="visual" aria-hidden="true"> <div class="orb one"></div> <div class="orb two"></div> </div> </section>
+<section class="section" id="features"> <div class="grid"> <article class="card reveal"> <h3>Responsive grid</h3> <p>Cards reflow from 3 → 2 → 1 columns based on screen width.</p> <span class="chip">Adaptive</span> </article> <article class="card reveal"> <h3>Motion aware</h3> <p>Animations respect reduced motion settings automatically.</p> <span class="chip">Accessible</span> </article> <article class="card reveal"> <h3>Scroll reveal</h3> <p>Elements animate into view when they enter the viewport.</p> <span class="chip">Performant</span> </article> </div> </section>
+<section class="section" id="showcase"> <div class="grid"> <article class="card reveal"> <h3>Fluid hero</h3> <p>Headline and imagery scale with clamp() for perfect balance.</p> <span class="chip">Fluid</span> </article> <article class="card reveal"> <h3>Interactive chips</h3> <p>Subtle hover lifts deliver delight without being distracting.</p> <span class="chip">Subtle</span> </article> <article class="card reveal"> <h3>Smart navbar</h3> <p>Sticky, translucent, and collapsible for small screens.</p> <span class="chip">Usable</span> </article> </div> </section> </main>
+<footer id="contact"> Made with CSS Grid, clamp() typography, keyframe animations, media queries, and IntersectionObserver. </footer>
+</h2></section>
+
+</div>
+
+<script>
+function openModal(){modal.style.display="block";}
+function closeModal(){modal.style.display="none";}
+window.addEventListener("scroll",()=>{
+  document.querySelectorAll(".scroll-box").forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight)
+      el.classList.add("show");
+  });
+});
+</script>
+
+</body>
+</html>
